@@ -13,7 +13,6 @@ from backend.app.schemas import FieldResult, FramePacket, FrameRecognitionResult
 
 
 class PU13Pipeline:
-    """Объединяет детекцию, классификацию экрана, предобработку и чтение полей/режимов."""
 
     STATUS_FIELD_IDS = {"time", "bvk", "state", "mode"}
 
