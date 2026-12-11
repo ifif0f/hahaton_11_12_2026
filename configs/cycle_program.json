@@ -1,0 +1,76 @@
+{
+  "program_id": "PNPPK-PU13-GK-01",
+  "program_name": "Типовой цикл испытаний НС по ПУ-13 (ГК 3 мин -> Навигация)",
+  "version": "1.0.0",
+  "description": "Проверка готовности, запуска гирокомпасирования и перехода в режим навигации с контролем допусков.",
+  "steps": [
+    {
+      "step_id": "STEP_01",
+      "name": "Готовность и выбор режима выставки",
+      "description": "Проверка состояния ОЖИДАНИЕ и режима БИН+СНС на экране меню или данных.",
+      "expected_screen_type": "ANY",
+      "timeout_sec": 30,
+      "track_gyrocompass": false,
+      "expectations": {
+        "state": {
+          "match": "exact",
+          "value": "ОЖИДАНИЕ"
+        },
+        "mode": {
+          "match": "exact",
+          "value": "БИН+СНС"
+        }
+      }
+    },
+    {
+      "step_id": "STEP_02",
+      "name": "Прохождение гирокомпасирования (ВЫСТАВКА)",
+      "description": "Контроль запуска выставки (ВЫСТАВКА 08м..01м) без обрыва в ОЖИДАНИЕ и без предупреждений.",
+      "expected_screen_type": "DATA_SCREEN",
+      "timeout_sec": 240,
+      "track_gyrocompass": true,
+      "expectations": {
+        "state": {
+          "match": "prefix",
+          "value": "ВЫСТАВКА"
+        },
+        "mode": {
+          "match": "exact",
+          "value": "БИН+СНС"
+        },
+        "warnings": {
+          "match": "exact",
+          "value": "NONE"
+        }
+      }
+    },
+    {
+      "step_id": "STEP_03",
+      "name": "Переход в режим НАВИГАЦИЯ и контроль параметров",
+      "description": "Проверка выхода в режим НАВИГАЦИЯ и допустимости навигационных координат, курса и высоты.",
+      "expected_screen_type": "DATA_SCREEN",
+      "timeout_sec": 60,
+      "track_gyrocompass": false,
+      "expectations": {
+        "state": {
+          "match": "exact",
+          "value": "НАВИГАЦИЯ"
+        },
+        "mode": {
+          "match": "exact",
+          "value": "БИН+СНС"
+        },
+        "height_H": {
+          "match": "range",
+          "min": -500.0,
+          "max": 10000.0
+        },
+        "course": {
+          "match": "dms_range",
+          "min_deg": 0.0,
+          "max_deg": 360.0
+        }
+      }
+    }
+  ]
+}
